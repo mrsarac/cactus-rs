@@ -1,10 +1,10 @@
 # cactus-rs
 
-cactus-rs provides unofficial Rust bindings for the [Cactus](https://github.com/cactus-compute/cactus) engine. It is distributed from this git repository rather than crates.io, and cactus-rs v0.2.0 requires Cactus v1.5 or later for full feature support.
+cactus-rs provides unofficial Rust bindings for the [Cactus](https://github.com/cactus-compute/engine) engine. It is distributed from this git repository rather than crates.io, and cactus-rs v0.2.0 requires Cactus v1.5 or later for full feature support.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Rust](https://img.shields.io/badge/rust-2021-orange.svg)](https://www.rust-lang.org/)
-[![Cactus](https://img.shields.io/badge/Cactus-v1.5-green.svg)](https://github.com/cactus-compute/cactus)
+[![Cactus](https://img.shields.io/badge/Cactus-v1.5-green.svg)](https://github.com/cactus-compute/engine)
 
 > **Compatibility:** cactus-rs v0.2.0 requires Cactus v1.5 or later for full feature support (including STT streaming).
 
@@ -32,7 +32,7 @@ Add to your `Cargo.toml`:
 cactus = { git = "https://github.com/mrsarac/cactus-rs" }
 
 # Pin to a specific version
-cactus = { git = "https://github.com/mrsarac/cactus-rs", tag = "v0.2.0" }
+cactus = { git = "https://github.com/mrsarac/cactus-rs", tag = "v0.2.1" }
 ```
 
 ### Prerequisites
@@ -446,7 +446,7 @@ for handle in handles {
 
 ## Related Projects
 
-- [Cactus](https://github.com/cactus-compute/cactus) - The original C++ inference engine
+- [Cactus](https://github.com/cactus-compute/engine) - The original C++ inference engine
 - [llama-cpp-rs](https://github.com/mdrokz/rust-llama.cpp) - Alternative Rust LLM bindings
 
 ## Contributing

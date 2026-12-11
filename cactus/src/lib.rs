@@ -1,6 +1,6 @@
 //! # Cactus
 //!
-//! Safe, idiomatic Rust bindings for [Cactus](https://github.com/cactus-compute/cactus),
+//! Safe, idiomatic Rust bindings for [Cactus](https://github.com/cactus-compute/engine),
 //! a cross-platform, energy-efficient AI inference engine for mobile devices.
 //!
 //! ## Features
