@@ -249,31 +249,22 @@ let result = model.transcribe_pcm(&pcm_data, opts)?;
 For continuous audio input (e.g., microphone capture), use the `StreamTranscriber` API:
 
 ```rust
-use cactus::{Model, StreamTranscriberBuilder};
+use cactus::{Model, StreamTranscribeOptions, StreamTranscriber};
 use std::io::{self, Write};
 
 let model = Model::from_gguf("whisper-model")?;
+let mut transcriber = StreamTranscriber::new(&model)?;
 
-// Create a stream transcriber with builder pattern
-let transcriber = StreamTranscriberBuilder::new(&model)
-    .with_language("en")           // Optional: force language
-    .with_vad(true)                // Voice Activity Detection
-    .with_realtime_factor(1.0)     // Process at 1x realtime
-    .build()?;
-
-// Feed audio chunks as they arrive (16-bit PCM, mono, 16kHz)
+// Insert audio chunks as they arrive (16-bit PCM, mono, 16kHz)
 loop {
     let audio_chunk: Vec<i16> = capture_microphone_chunk();
+    transcriber.insert_samples(&audio_chunk)?;
 
-    // Process chunk and get partial results
-    if let Some(partial) = transcriber.feed(&audio_chunk)? {
-        print!("{}", partial.text);
+    // Process the buffered audio and print the current transcription
+    let partial = transcriber.process(StreamTranscribeOptions::with_language("en"))?;
+    if !partial.text.is_empty() {
+        print!("\r{}", partial.text);
         io::stdout().flush().ok();
-    }
-
-    // Check for finalized segments
-    for segment in transcriber.take_segments() {
-        println!("\n[Final] {}", segment.text);
     }
 
     if should_stop() {
@@ -281,7 +272,7 @@ loop {
     }
 }
 
-// Flush remaining audio
+// Process any remaining audio and get the complete transcription
 let final_result = transcriber.finalize()?;
 println!("\nFinal: {}", final_result.text);
 ```
@@ -396,7 +387,7 @@ cactus download lfm2-1.2b
 |----------|---------|--------|
 | macOS (Apple Silicon) | Metal | ✅ Tested |
 | macOS (Intel) | CPU | ✅ Tested |
-| Linux (x86_64) | CPU/OpenBLAS | ✅ Supported |
+| Linux (x86_64) | CPU/OpenBLAS | ❌ Not built in CI (upstream ARM NEON code doesn't compile on x86_64) |
 | iOS | Metal | 🚧 Planned |
 | Android | Vulkan | 🚧 Planned |
 | Windows | DirectX/CPU | 🚧 Planned |
@@ -483,4 +474,4 @@ MIT License - see [LICENSE](LICENSE) for details.
   Built with 🌵 by <a href="https://neurabytelabs.com">NeuraByte Labs</a>
 </p>
 
-Status / limits: Automated tests cover Rust types, errors, stream-transcriber helpers, and binding compilation; ignored stream-transcriber integration tests require a real Whisper model. README platform support lists macOS as tested, Linux x86_64 as supported, and iOS, Android, and Windows as planned.
+Status / limits: Automated tests cover Rust types, errors, stream-transcriber helpers, and binding compilation; ignored stream-transcriber integration tests require a real Whisper model. README platform support lists macOS as tested, Linux x86_64 as not built, and iOS, Android, and Windows as planned.
